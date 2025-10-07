@@ -1,0 +1,43 @@
+<div class="dashboard">
+	<h2>User Management Dashboard</h2>
+	<div *ngIf="loading$ | async">Loading users...</div>
+		<div *ngIf="error$ | async as error" class="error">
+			Error: {{ error.message || error.statusText || (error.error ? error.error : error) }}
+		</div>
+	<table *ngIf="users$ | async as users">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Username</th>
+				<th>Email</th>
+				<th>Job Role</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let user of users">
+				<td>{{ user.id }}</td>
+				<td>{{ user.username }}</td>
+				<td>{{ user.email }}</td>
+				<td>{{ user.jobRole }}</td>
+				<td>
+					<button (click)="updateUser(user)">Edit</button>
+					<button (click)="deleteUser(user.id)">Delete</button>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<!-- Add User Form (simplified for now) -->
+	<h3>Add User</h3>
+	<form #addUserForm="ngForm" (ngSubmit)="addUser(addUserForm.value)">
+		<input name="username" ngModel placeholder="Username" required />
+		<input name="email" ngModel placeholder="Email" required />
+		<select name="jobRole" placeholder="jobRole" ngModel required>
+			<option value="tech">Tech</option>
+			<option value="id">ID</option>
+			<option value="gd">GD</option>
+			<option value="qa">QA</option>
+		</select>
+		<button type="submit">Add User</button>
+	</form>
+</div>

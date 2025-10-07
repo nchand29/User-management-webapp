@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "johndoe",
+      "email": "john@example.com",
+      "jobRole": "tech"
+    },
+    {
+      "id": "1c61",
+      "username": "nishant",
+      "email": "ncrajwar97@gmail.com",
+      "jobRole": "tech"
+    }
+  ]
+}
